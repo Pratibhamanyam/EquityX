@@ -5,29 +5,23 @@ function Hero() {
     <section className="container-fluid" id="supportHero">
       <div className="p-5 " id="supportWrapper">
         <h4>Support Portal</h4>
-        <a href="">Track Tickets</a>
+        <p className="mb-0">Ticket tracking is not available in this demo.</p>
       </div>
       <div className="row p-5 m-3">
         <div className="col-6 p-3">
-          <h1 className="fs-3">
-            Search for an answer or browse help topics to create a ticket
-          </h1>
-          <input placeholder="Eg. how do I activate F&O" />
-          <br />
-          <a href="">Track account opening</a>
-          <a href="">Track segment activation</a>
-          <a href="">Intraday margins</a>
-          <a href="">Kite user manual</a>
+          <h1 className="fs-3">Browse help topics</h1>
+          <ul>
+            <li>Track account opening</li>
+            <li>Track segment activation</li>
+            <li>Intraday margins</li>
+            <li>EquityX Trade user manual</li>
+          </ul>
         </div>
         <div className="col-6 p-3">
           <h1 className="fs-3">Featured</h1>
           <ol>
-            <li>
-              <a href="">Current Takeovers and Delisting - January 2024</a>
-            </li>
-            <li>
-              <a href="">Latest Intraday leverages - MIS & CO</a>
-            </li>
+            <li>Current Takeovers and Delisting - January 2024</li>
+            <li>Latest Intraday leverages - MIS &amp; CO</li>
           </ol>
         </div>
       </div>

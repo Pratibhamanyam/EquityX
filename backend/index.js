@@ -188,30 +188,85 @@ app.use(bodyParser.json());
 // });
 
 app.get("/allHoldings", async (req, res) => {
-  let allHoldings = await HoldingsModel.find({});
-  res.json(allHoldings);
+  try {
+    const allHoldings = await HoldingsModel.find({});
+    res.json(allHoldings);
+  } catch (err) {
+    console.error("Could not load holdings:", err.message);
+    res.status(500).json({ error: "Could not load holdings" });
+  }
 });
 
 app.get("/allPositions", async (req, res) => {
-  let allPositions = await PositionsModel.find({});
-  res.json(allPositions);
+  try {
+    const allPositions = await PositionsModel.find({});
+    res.json(allPositions);
+  } catch (err) {
+    console.error("Could not load positions:", err.message);
+    res.status(500).json({ error: "Could not load positions" });
+  }
+});
+
+app.get("/allOrders", async (req, res) => {
+  try {
+    const allOrders = await OrdersModel.find({}).sort({ _id: -1 });
+    res.json(allOrders);
+  } catch (err) {
+    console.error("Could not load orders:", err.message);
+    res.status(500).json({ error: "Could not load orders" });
+  }
 });
 
 app.post("/newOrder", async (req, res) => {
-  let newOrder = new OrdersModel({
-    name: req.body.name,
-    qty: req.body.qty,
-    price: req.body.price,
-    mode: req.body.mode,
-  });
+  const { name, qty, price, mode } = req.body || {};
+  const quantity = Number(qty);
+  const orderPrice = Number(price);
+  const orderMode = typeof mode === "string" ? mode.trim().toUpperCase() : "";
 
-  newOrder.save();
+  if (
+    typeof name !== "string" ||
+    !name.trim() ||
+    !Number.isInteger(quantity) ||
+    quantity <= 0 ||
+    !Number.isFinite(orderPrice) ||
+    orderPrice <= 0 ||
+    !["BUY", "SELL"].includes(orderMode)
+  ) {
+    return res.status(400).json({
+      error: "Provide a stock name, positive whole-number quantity, positive price, and BUY or SELL mode",
+    });
+  }
 
-  res.send("Order saved!");
+  try {
+    const newOrder = await OrdersModel.create({
+      name: name.trim(),
+      qty: quantity,
+      price: orderPrice,
+      mode: orderMode,
+    });
+    res.status(201).json(newOrder);
+  } catch (err) {
+    console.error("Could not save order:", err.message);
+    res.status(500).json({ error: "Could not save order" });
+  }
 });
 
-app.listen(PORT, () => {
-  console.log("App started!");
-  mongoose.connect(uri);
+const start = async () => {
+  if (uri) {
+    await mongoose.connect(uri);
+  } else {
+    // No MONGO_URL set: use a local development database
+    const { connectLocalDb } = require("./localDb");
+    await connectLocalDb();
+  }
   console.log("DB started!");
+
+  app.listen(PORT, () => {
+    console.log(`EquityX API started on port ${PORT}`);
+  });
+};
+
+start().catch((err) => {
+  console.error("Could not start the EquityX API:", err.message);
+  process.exit(1);
 });

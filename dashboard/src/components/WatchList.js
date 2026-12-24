@@ -1,10 +1,6 @@
 import React, { useState, useContext } from "react";
 
-import axios from "axios";
-
 import GeneralContext from "./GeneralContext";
-
-import { Tooltip, Grow } from "@mui/material";
 
 import {
   BarChartOutlined,
@@ -19,6 +15,7 @@ import { DoughnutChart } from "./DoughnoutChart";
 const labels = watchlist.map((subArray) => subArray["name"]);
 
 const WatchList = () => {
+  const [searchTerm, setSearchTerm] = useState("");
   const data = {
     labels,
     datasets: [
@@ -82,14 +79,21 @@ const WatchList = () => {
           id="search"
           placeholder="Search eg:infy, bse, nifty fut weekly, gold mcx"
           className="search"
+          value={searchTerm}
+          onChange={(event) => setSearchTerm(event.target.value)}
+          aria-label="Search watchlist"
         />
         <span className="counts"> {watchlist.length} / 50</span>
       </div>
 
       <ul className="list">
-        {watchlist.map((stock, index) => {
-          return <WatchListItem stock={stock} key={index} />;
-        })}
+        {watchlist
+          .filter((stock) =>
+            stock.name.toLowerCase().includes(searchTerm.trim().toLowerCase()),
+          )
+          .map((stock, index) => {
+            return <WatchListItem stock={stock} key={index} />;
+          })}
       </ul>
 
       <DoughnutChart data={data} />
@@ -119,58 +123,54 @@ const WatchListItem = ({ stock }) => {
           {stock.isDown ? (
             <KeyboardArrowDown className="down" />
           ) : (
-            <KeyboardArrowUp className="down" />
+            <KeyboardArrowUp className="up" />
           )}
           <span className="price">{stock.price}</span>
         </div>
       </div>
-      {showWatchlistActions && <WatchListActions uid={stock.name} />}
+      {showWatchlistActions && (
+        <WatchListActions uid={stock.name} price={stock.price} />
+      )}
     </li>
   );
 };
 
-const WatchListActions = ({ uid }) => {
+const WatchListActions = ({ uid, price }) => {
   const generalContext = useContext(GeneralContext);
 
   const handleBuyClick = () => {
-    generalContext.openBuyWindow(uid);
+    generalContext.openBuyWindow(uid, price);
+  };
+
+  const handleSellClick = () => {
+    generalContext.openBuyWindow(uid, price, "SELL");
   };
 
   return (
     <span className="actions">
       <span>
-        <Tooltip
+        <button
+          className="buy"
           title="Buy (B)"
-          placement="top"
-          arrow
-          TransitionComponent={Grow}
+          aria-label="Buy"
           onClick={handleBuyClick}
         >
-          <button className="buy">Buy</button>
-        </Tooltip>
-        <Tooltip
+          Buy
+        </button>
+        <button
+          className="sell"
           title="Sell (S)"
-          placement="top"
-          arrow
-          TransitionComponent={Grow}
+          aria-label="Sell"
+          onClick={handleSellClick}
         >
-          <button className="sell">Sell</button>
-        </Tooltip>
-        <Tooltip
-          title="Analytics (A)"
-          placement="top"
-          arrow
-          TransitionComponent={Grow}
-        >
-          <button className="action">
-            <BarChartOutlined className="icon" />
-          </button>
-        </Tooltip>
-        <Tooltip title="More" placement="top" arrow TransitionComponent={Grow}>
-          <button className="action">
-            <MoreHoriz className="icon" />
-          </button>
-        </Tooltip>
+          Sell
+        </button>
+        <button className="action" title="Analytics (A)" aria-label="Analytics">
+          <BarChartOutlined className="icon" />
+        </button>
+        <button className="action" title="More" aria-label="More">
+          <MoreHoriz className="icon" />
+        </button>
       </span>
     </span>
   );

@@ -1,4 +1,8 @@
 import React from "react";
+import { Link } from "react-router-dom";
+
+const dashboardUrl =
+  process.env.REACT_APP_DASHBOARD_URL || "http://localhost:3001/";
 
 function Stats() {
   return (
@@ -8,36 +12,44 @@ function Stats() {
           <h1 className="fs-2 mb-5">Trust with confidence</h1>
           <h2 className="fs-4">Customer-first always</h2>
           <p className="text-muted">
-            That's why 1.3+ crore customers trust Zerodha with ₹3.5+ lakh crores
-            worth of equity investments.
+            EquityX is built around the investor: clear numbers, clear charges
+            and your money always in view.
           </p>
           <h2 className="fs-4">No spam or gimmicks</h2>
           <p className="text-muted">
             No gimmicks, spam, "gamification", or annoying push notifications.
             High quality apps that you use at your pace, the way you like.
           </p>
-          <h2 className="fs-4">The Zerodha universe</h2>
+          <h2 className="fs-4">The EquityX universe</h2>
           <p className="text-muted">
-            Not just an app, but a whole ecosystem. Our investments in 30+
-            fintech startups offer you tailored services specific to your needs.
+            Not just an app, but a whole ecosystem. Trading, reports, mutual
+            funds and learning work together, so each one fits your needs.
           </p>
           <h2 className="fs-4">Do better with money</h2>
           <p className="text-muted">
-            With initiatives like Nudge and Kill Switch, we don't just
-            facilitate transactions, but actively help you do better with your
-            money.
+            With gentle reminders and trading limits, we don't just facilitate
+            transactions, but actively help you do better with your money.
           </p>
         </div>
         <div className="col-6 p-5">
-          <img src="media/images/ecosystem.png" style={{ width: "90%" }} />
+          <img
+            src="media/images/ecosystem.svg"
+            alt="EquityX products"
+            style={{ width: "90%" }}
+          />
           <div className="text-center">
-            <a href="" className="mx-5" style={{ textDecoration: "none" }}>
+            <Link to="/product" className="mx-5" style={{ textDecoration: "none" }}>
               Explore our products{" "}
-              <i class="fa fa-long-arrow-right" aria-hidden="true"></i>
-            </a>
-            <a href="" style={{ textDecoration: "none" }}>
-              Try Kite demo{" "}
-              <i class="fa fa-long-arrow-right" aria-hidden="true"></i>
+              <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
+            </Link>
+            <a
+              href={dashboardUrl}
+              target="_blank"
+              rel="noreferrer"
+              style={{ textDecoration: "none" }}
+            >
+              Try EquityX Trade demo{" "}
+              <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
             </a>
           </div>
         </div>
