@@ -20,4 +20,5 @@ With `MONGO_URL` empty in `backend/.env`, the API uses a local database in `back
 
 The public site's dashboard demo link defaults to `http://localhost:3001/`. Set `REACT_APP_DASHBOARD_URL` when building the frontend to point it at a deployed dashboard.
 
-
+## Credits
+By Pratibha
